@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор характеристик || MGU</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --panel-bg: #161b22;
+            --border-color: #30363d;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --accent-color: #58a6ff;
+            --accent-danger: #f85149;
+            --accent-success: #56d364;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 30px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        .points-box {
+            background-color: rgba(88, 166, 255, 0.1);
+            border: 1px solid var(--accent-color);
+            border-radius: 4px;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .points-box span {
+            color: var(--accent-color);
+            font-size: 24px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(48, 54, 61, 0.5);
+        }
+
+        .stat-row:last-of-type {
+            border-bottom: none;
+            margin-bottom: 20px;
+        }
+
+        .stat-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .stat-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-calc {
+            background-color: #21262d;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 4px;
+            width: 32px;
+            height: 32px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .btn-calc:hover:not(:disabled) {
+            background-color: #30363d;
+            border-color: #8b949e;
+        }
+
+        .btn-calc:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            width: 25px;
+            text-align: center;
+        }
+
+        .status-message {
+            text-align: center;
+            font-size: 14px;
+            height: 20px;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        .success { color: var(--accent-success); }
+        .warning { color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Калькулятор характеристик || MGU</h1>
+
+    <div class="points-box">
+        Доступно поинтов: <span id="available-points">30</span>
+    </div>
+
+    <div id="stats-container">
+        <div class="stat-row" data-stat="body">
+            <div class="stat-name">Тело</div>
+            <div class="stat-controls">
+                <button class="btn-calc minus">-</button>
+                <div class="stat-value">0</div>
+                <button class="btn-calc plus">+</button>
+            </div>
+        </div>
+
+        <div class="stat-row" data-stat="agility">
+            <div class="stat-name">Ловкость</div>
+            <div class="stat-controls">
+                <button class="btn-calc minus">-</button>
+                <div class="stat-value">0</div>
+                <button class="btn-calc plus">+</button>
+            </div>
+        </div>
+
+        <div class="stat-row" data-stat="intellect">
+            <div class="stat-name">Интеллект</div>
+            <div class="stat-controls">
+                <button class="btn-calc minus">-</button>
+                <div class="stat-value">0</div>
+                <button class="btn-calc plus">+</button>
+            </div>
+        </div>
+
+        <div class="stat-row" data-stat="perception">
+            <div class="stat-name">Внимательность</div>
+            <div class="stat-controls">
+                <button class="btn-calc minus">-</button>
+                <div class="stat-value">0</div>
+                <button class="btn-calc plus">+</button>
+            </div>
+        </div>
+
+        <div class="stat-row" data-stat="spirit">
+            <div class="stat-name">Сила духа</div>
+            <div class="stat-controls">
+                <button class="btn-calc minus">-</button>
+                <div class="stat-value">0</div>
+                <button class="btn-calc plus">+</button>
+            </div>
+        </div>
+
+        <div class="stat-row" data-stat="luck">
+            <div class="stat-name">Удача</div>
+            <div class="stat-controls">
+                <button class="btn-calc minus">-</button>
+                <div class="stat-value">0</div>
+                <button class="btn-calc plus">+</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="status-message" id="status-text"></div>
+</div>
+
+<script>
+    const TOTAL_POOL = 30;
+    const MIN_STAT = 0;
+    const MAX_STAT = 10;
+
+    // Начальные значения теперь равны 0
+    const statsValues = {
+        body: 0,
+        agility: 0,
+        intellect: 0,
+        perception: 0,
+        spirit: 0,
+        luck: 0
+    };
+
+    const pointsDisplay = document.getElementById('available-points');
+    const statusDisplay = document.getElementById('status-text');
+
+    function updateCalculator() {
+        let spentPoints = 0;
+        for (let key in statsValues) {
+            spentPoints += (statsValues[key] - MIN_STAT);
+        }
+
+        const remainingPoints = TOTAL_POOL - spentPoints;
+        pointsDisplay.textContent = remainingPoints;
+
+        document.querySelectorAll('.stat-row').forEach(row => {
+            const statKey = row.getAttribute('data-stat');
+            let baseValue = statsValues[statKey];
+            
+            row.querySelector('.stat-value').textContent = baseValue;
+
+            const minusBtn = row.querySelector('.minus');
+            const plusBtn = row.querySelector('.plus');
+
+            minusBtn.disabled = (baseValue <= MIN_STAT);
+            plusBtn.disabled = (remainingPoints <= 0 || baseValue >= MAX_STAT);
+        });
+
+        if (remainingPoints === 0) {
+            statusDisplay.textContent = "✓ Распределение завершено.";
+            statusDisplay.className = "status-message success";
+        } else {
+            statusDisplay.textContent = `Осталось распределить поинтов: ${remainingPoints}`;
+            statusDisplay.className = "status-message warning";
+        }
+    }
+
+    document.getElementById('stats-container').addEventListener('click', (e) => {
+        if (!e.target.classList.contains('btn-calc')) return;
+
+        const row = e.target.closest('.stat-row');
+        const statKey = row.getAttribute('data-stat');
+        const isPlus = e.target.classList.contains('plus');
+
+        if (isPlus) {
+            statsValues[statKey]++;
+        } else {
+            statsValues[statKey]--;
+        }
+
+        updateCalculator();
+    });
+
+    updateCalculator();
+</script>
+
+</body>
+</html>
